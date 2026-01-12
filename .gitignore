@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated Reports
+GOG_Library_List.html
+GOG_Games.xlsx
+GOG_Games.csv
+
+# VS Code
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
