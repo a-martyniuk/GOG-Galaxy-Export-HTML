@@ -1,44 +1,59 @@
-# GOG Galaxy Export HTML
+# GOG Galaxy Library Export
 
-A Python script that extracts your GOG Galaxy game library and generates an interactive, offline-ready HTML dashboard.
+![Status](https://img.shields.io/badge/Status-Stable-success?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![Tech](https://img.shields.io/badge/Stack-Python%20%7C%20SQLite%20%7C%20HTML5-purple?style=for-the-badge)
 
-## Features
+A lightweight tool that unchains your game library data. It extracts your entire collection directly from the local GOG Galaxy database and generates a beautiful, interactive, offline-ready HTML dashboard.
 
-- **Automated Extraction**: Reads directly from your local GOG Galaxy database (`galaxy-2.0.db`).
-- **Rich Metadata**: Exports Game Title, Platform (Steam, Epic, GOG, etc.), OS Compatibility, Playtime, Tags, and Cover Art.
-- **Interactive Dashboard**:
-  - **List View**: Clean table layout.
-  - **Sorting**: Sort by any column (Title, Time, etc.).
-  - **Advanced Filtering**: Filter by specific text in any column.
-  - **Copy to Clipboard**: Quickly copy your filtered list for sharing.
-  - **Dark Mode**: Modern aesthetic.
-- **No Dependencies**: Runs on standard Python 3. No external libraries (`pandas`, etc.) required.
+---
 
-## Requirements
+## ✨ Key Features
 
-- Windows OS (GOG Galaxy default installation path).
-- Python 3.x.
+- **🔒 Zero-API & Private**: Reads directly from your local `galaxy-2.0.db`. No data leaves your machine.
+- **⚡ No Dependencies**: Built with standard Python libraries only. No `pip install` required.
+- **📊 Rich Metadata Extraction**:
+  - Titles & Platforms (Steam, Epic, GOG, Xbox, etc.)
+  - Playtime Tracking (Converted to hours)
+  - Cover Art URLs
+  - User Tags & OS Compatibility
+- **🖥️ Interactive Dashboard**:
+  - **Search & Filter**: Real-time filtering by Title, Platform, or Tags.
+  - **Sortable Columns**: Order by playtime to see your most played games.
+  - **Dark Mode**: Sleek, modern interface designed for large collections.
+  - **Copy to Clipboard**: One-click text export of current filters.
 
-## Usage
+## 🛠 Tech Stack
 
-1.  Clone this repository.
-2.  Run the script:
-    ```bash
-    python GOG-Galaxy-Export-HTML.py
-    ```
-3.  Open the generated file `GOG_Library_List.html` in your web browser.
+*   **Python 3:** Core logic (`sqlite3`, `json`, `html`).
+*   **HTML5/CSS3/JS:** Frontend dashboard generation (Single File Output).
 
-## Configuration
+## 🚀 Usage
 
-The script assumes the default GOG Galaxy database location:
-`C:\ProgramData\GOG.com\Galaxy\storage\galaxy-2.0.db`
+### 1. Prerequisites
+*   Python 3.x installed on Windows.
+*   GOG Galaxy 2.0 installed (standard path).
 
-If your installation is different, edit the `DB_PATH` variable in the script.
+### 2. Execution
+Download the script and run it via terminal:
 
-## Privacy Note
+```bash
+python GOG-Galaxy-Export-HTML.py
+```
 
-This script only reads your local database file to generate a static HTML report. It does not transmit any data to the internet.
+### 3. View Results
+The script will generate `GOG_Library_List.html` in the same directory. Open it with any modern web browser.
 
-## License
+## ⚙️ Configuration
 
-MIT
+The script automatically looks for the database at the default Windows location:
+> `C:\ProgramData\GOG.com\Galaxy\storage\galaxy-2.0.db`
+
+If your installation uses a custom path, simply edit the `DB_PATH` variable at the top of the script:
+
+```python
+DB_PATH = r"D:\Custom\Path\To\galaxy-2.0.db"
+```
+
+---
+**Note:** This is an unofficial tool and is not affiliated with GOG.com.
